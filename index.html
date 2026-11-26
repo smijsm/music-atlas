@@ -155,6 +155,7 @@ svg { display: block; }
   #playlistAutoplay { appearance: auto; width: 20px; height: 20px; }
   #playlistAutoplay::before { display: none; }
 }
+/* Spotify can enable transport after the genre link is already visible. */
 .header-player { --transport-width: 32px; display: inline-grid; grid-template-columns: var(--transport-width) minmax(0, 1fr) var(--transport-width); align-items: center; min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: 5px; }
 .header-player :is(a, button) { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 8px; }
 .header-player :is(a, button):hover, .header-player button[aria-expanded="true"] { background: var(--soft); }
@@ -3846,7 +3847,10 @@ kbd { margin-left: 8px; padding: 0 4px; border: 1px solid var(--line); border-ra
       return [...listArea.querySelectorAll(".ad-row")].find(row => row.dataset.genreId === state.selectedId) || input;
     }
     function aboutView(wrap, heading) {
-      wrap.append(heading);
+      const author = document.querySelector(".creator-credit a");
+      const byline = element("p", "ad-sub", "Created by ");
+      byline.append(safeLink(author.textContent, author.href));
+      wrap.append(heading, byline);
       wrap.append(element("p", "ad-lead", "Select a genre on the timeline, then move Genre detail toward Niche to see its deeper subgenres. Use the breadcrumb or Up button to return to a parent style."));
       const method = element("section", "ad-rule ad-method");
       method.append(element("h3", "", "Reading the atlas"));
